@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio — FlipPlay</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2">
+            <polygon points="8 5 19 12 8 19 8 5"></polygon>
+          </svg>
+        </span>
+        <span>FlipPlay</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link" data-page="home">Katalog</a></li>
+        <li id="creator-studio-menu" class="hidden">
+          <a href="creator-studio.html" class="nav-link studio-link" data-page="studio">Creator Studio</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <div id="nav-guest-actions" class="nav-actions hidden">
+          <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+        </div>
+
+        <div id="nav-user-actions" class="nav-actions hidden">
+          <span class="user-pill">
+            <span id="nav-user-name">Creator</span>
+            <span id="nav-user-role" class="role-chip creator">creator</span>
+          </span>
+          <button type="button" id="nav-logout-btn" class="btn btn-danger btn-sm">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="studio-main" class="main hidden">
+    <div class="container">
+      <section class="hero">
+        <div>
+          <span class="hero-badge">Role: Creator &middot; Protected Route</span>
+          <h1>FlipPlay <span>Creator Studio</span></h1>
+          <p>
+            Kelola katalog konten FlipPlay secara langsung: tambah media baru dengan upload cover (<code>FormData</code>),
+            ubah konten (<code>PATCH</code> method spoofing), atau hapus konten.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="index.html" class="btn btn-secondary">Lihat Halaman Utama</a>
+          <button type="button" id="studio-refresh-btn" class="btn btn-ghost">Muat Ulang Data</button>
+        </div>
+      </section>
+
+      <div id="studio-global-alert" class="alert" role="alert" aria-live="polite"></div>
+
+      <div class="studio-layout">
+        <!-- Form Tambah / Ubah Konten -->
+        <section class="card">
+          <div class="card-header">
+            <h2 id="form-heading">Tambah Konten Baru</h2>
+            <button type="button" id="cancel-edit-btn" class="btn btn-ghost btn-sm hidden">Batal Edit</button>
+          </div>
+
+          <div id="form-feedback" class="alert" role="status" aria-live="polite"></div>
+
+          <form id="media-form" novalidate>
+            <input type="hidden" id="editing-media-id" value="">
+
+            <div class="form-group">
+              <label for="title">Judul Media</label>
+              <input type="text" id="title" name="title" class="form-control" placeholder="Contoh: Demon Slayer: Infinity Castle">
+              <span class="field-error" id="error-title"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="type">Jenis Media</label>
+                <select id="type" name="type" class="form-control">
+                  <option value="">-- Pilih Jenis --</option>
+                  <option value="series">Series</option>
+                  <option value="movie">Movie</option>
+                </select>
+                <span class="field-error" id="error-type"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="score">Skor (0 - 10)</label>
+                <input type="number" id="score" name="score" class="form-control" step="0.01" min="0" max="10" placeholder="8.90">
+                <span class="field-error" id="error-score"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="genres">Genre (pisahkan dengan koma)</label>
+              <input type="text" id="genres" name="genres" class="form-control" placeholder="Action, Fantasy, Adventure">
+              <span class="field-hint">Dikirim sebagai array <code>genres[]</code> melalui <code>FormData</code>.</span>
+              <span class="field-error" id="error-genres"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="synopsis">Sinopsis</label>
+              <textarea id="synopsis" name="synopsis" class="form-control" placeholder="Tuliskan sinopsis singkat media..."></textarea>
+              <span class="field-error" id="error-synopsis"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="episodes">Episode (Opsional)</label>
+                <input type="number" id="episodes" name="episodes" class="form-control" min="1" placeholder="12">
+                <span class="field-error" id="error-episodes"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="duration_minutes">Durasi Menit (Opsional)</label>
+                <input type="number" id="duration_minutes" name="duration_minutes" class="form-control" min="1" placeholder="120">
+                <span class="field-error" id="error-duration_minutes"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="status">Status (Opsional)</label>
+                <input type="text" id="status" name="status" class="form-control" placeholder="Ongoing / Completed">
+                <span class="field-error" id="error-status"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="season">Season (Opsional)</label>
+                <input type="text" id="season" name="season" class="form-control" placeholder="Spring 2026">
+                <span class="field-error" id="error-season"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="thumbnail">Cover / Thumbnail (JPG, PNG, WEBP &mdash; maks 10 MB)</label>
+              <input type="file" id="thumbnail" name="thumbnail" class="form-control" accept="image/jpeg,image/png,image/webp">
+              <span class="field-hint" id="thumbnail-hint">Opsional saat tambah/edit; saat edit jika kosong maka gambar lama dipertahankan.</span>
+              <div id="thumbnail-preview-box" class="thumb-preview-box hidden">
+                <img id="thumbnail-preview-img" src="" alt="Preview thumbnail">
+                <span id="thumbnail-preview-label" class="field-hint">Preview cover</span>
+              </div>
+              <span class="field-error" id="error-thumbnail"></span>
+            </div>
+
+            <button type="submit" id="submit-media-btn" class="btn btn-primary btn-full">Simpan Konten</button>
+          </form>
+        </section>
+
+        <!-- Daftar Konten Kelolaan Creator -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Daftar Konten FlipPlay</h2>
+            <span id="studio-count" class="user-pill">0 konten</span>
+          </div>
+
+          <div id="studio-status" class="status-bar" role="status" aria-live="polite"></div>
+          <div id="studio-action-feedback" class="alert" role="status" aria-live="polite"></div>
+
+          <div id="studio-media-list" class="studio-list"></div>
+          <nav id="studio-pagination" class="pagination" aria-label="Navigasi halaman Creator Studio"></nav>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">FlipPlay Creator Studio &mdash; Khusus Role Creator</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/creator-studio.js"></script>
+</body>
+</html>
+

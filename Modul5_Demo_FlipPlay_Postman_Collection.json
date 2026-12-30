@@ -1,0 +1,861 @@
+{
+	"info": {
+		"_postman_id": "f5d0a1b2-c3d4-4e5f-8a9b-0c1d2e3f4a5b",
+		"name": "DEMO MODUL 5 - FLIPPLAY API (CREATOR STUDIO)",
+		"description": "Koleksi pengujian lengkap Demo Modul 5 FlipPlay API: Autentikasi JWT, Proteksi Route, RBAC (user & creator), Creator Studio CRUD, File Upload Thumbnail, beserta skenario berhasil dan gagal.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. PUBLIC & ERROR AUTH (Tanpa Token)",
+			"item": [
+				{
+					"name": "GET Public Media Catalog (200)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/media",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"media"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Public Media Detail (200)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/media/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"media",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[FAIL] GET Auth Me Tanpa Token (401)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[FAIL] GET Creator Studio Tanpa Token (401)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/creator-studio/media",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"creator-studio",
+								"media"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[FAIL] Login Password Salah (401)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"creator@flipplay.test\",\n    \"password\": \"passwordsalah\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[FAIL] Register Validasi Gagal (422)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"\",\n    \"email\": \"bukan-email\",\n    \"password\": \"123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. CREATOR STUDIO (Role: creator)",
+			"item": [
+				{
+					"name": "POST Login Creator (200)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const res = pm.response.json();",
+									"    if (res.token) {",
+									"        pm.collectionVariables.set(\"creator_token\", res.token);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"creator@flipplay.test\",\n    \"password\": \"creator123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Auth Me - Creator (200)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Creator Studio - List Media (200)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/creator-studio/media",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"creator-studio",
+								"media"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Creator Studio - Detail Media (200)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/creator-studio/media/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"creator-studio",
+								"media",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Creator Studio - Create Media + Upload Thumbnail (201)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const res = pm.response.json();",
+									"    if (res.data && res.data.id) {",
+									"        pm.collectionVariables.set(\"created_media_id\", res.data.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Solo Leveling: Arise",
+									"type": "text"
+								},
+								{
+									"key": "type",
+									"value": "series",
+									"type": "text"
+								},
+								{
+									"key": "genres[0]",
+									"value": "Action",
+									"type": "text"
+								},
+								{
+									"key": "genres[1]",
+									"value": "Fantasy",
+									"type": "text"
+								},
+								{
+									"key": "score",
+									"value": "8.9",
+									"type": "text"
+								},
+								{
+									"key": "synopsis",
+									"value": "Sung Jinwoo bangkit dari hunter terlemah menjadi Shadow Monarch.",
+									"type": "text"
+								},
+								{
+									"key": "episodes",
+									"value": "12",
+									"type": "text"
+								},
+								{
+									"key": "status",
+									"value": "Ongoing",
+									"type": "text"
+								},
+								{
+									"key": "season",
+									"value": "Winter 2026",
+									"type": "text"
+								},
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/creator-studio/media",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"creator-studio",
+								"media"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[FAIL] POST Creator Studio - Validasi Gagal / Bukan Gambar (422)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "type",
+									"value": "invalid-type",
+									"type": "text"
+								},
+								{
+									"key": "score",
+									"value": "99",
+									"type": "text"
+								},
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": [],
+									"description": "Opsional: pilih file non-gambar seperti .txt/.pdf untuk menguji validasi tipe file"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/creator-studio/media",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"creator-studio",
+								"media"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Creator Studio - Update Media + Ganti Thumbnail (200)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "_method",
+									"value": "PATCH",
+									"type": "text"
+								},
+								{
+									"key": "title",
+									"value": "Solo Leveling: Arise (Updated)",
+									"type": "text"
+								},
+								{
+									"key": "score",
+									"value": "9.2",
+									"type": "text"
+								},
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/creator-studio/media/{{created_media_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"creator-studio",
+								"media",
+								"{{created_media_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE Creator Studio - Delete Media (200)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/creator-studio/media/{{created_media_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"creator-studio",
+								"media",
+								"{{created_media_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Logout Creator (200)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[FAIL] GET Auth Me Creator Setelah Logout (401)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{creator_token}}",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"name": "3. USER (Role: user - Watchlist & Cek 403)",
+			"item": [
+				{
+					"name": "POST Register User (201 - Role Tetap User)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Viewer FlipPlay\",\n    \"email\": \"viewer@flipplay.test\",\n    \"password\": \"password123\",\n    \"role\": \"creator\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Login User (200)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const res = pm.response.json();",
+									"    if (res.token) {",
+									"        pm.collectionVariables.set(\"user_token\", res.token);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"viewer@flipplay.test\",\n    \"password\": \"password123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Auth Me - User (200)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET User Watchlist Collection (200)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/1/collection",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1",
+								"collection"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Add Media to Watchlist (200)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"media_id\": 3\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/1/collection",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1",
+								"collection"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE Remove Media from Watchlist (200)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/1/collection/3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"1",
+								"collection",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[FAIL] GET Creator Studio pakai Token User (403 Forbidden)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/creator-studio/media",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"creator-studio",
+								"media"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[FAIL] POST Creator Studio pakai Token User (403 Forbidden)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Konten Ilegal User\",\n    \"type\": \"movie\",\n    \"genres\": [\"Action\"],\n    \"score\": 8.0,\n    \"synopsis\": \"Seharusnya ditolak 403\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/creator-studio/media",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"creator-studio",
+								"media"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[FAIL] PATCH Creator Studio pakai Token User (403 Forbidden)",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Coba Edit Sebagai User\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/creator-studio/media/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"creator-studio",
+								"media",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[FAIL] DELETE Creator Studio pakai Token User (403 Forbidden)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/creator-studio/media/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"creator-studio",
+								"media",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Logout User (200)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[FAIL] GET Auth Me User Setelah Logout (401)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{user_token}}",
+						"type": "string"
+					}
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		},
+		{
+			"key": "creator_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "user_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "created_media_id",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}
+

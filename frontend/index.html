@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay — Katalog Streaming &amp; Media</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2">
+            <polygon points="8 5 19 12 8 19 8 5"></polygon>
+          </svg>
+        </span>
+        <span>FlipPlay</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link" data-page="home">Katalog</a></li>
+        <li id="creator-studio-menu" class="hidden">
+          <a href="creator-studio.html" class="nav-link studio-link" data-page="studio">Creator Studio</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="check-profile-btn" class="btn btn-ghost btn-sm" title="Uji endpoint protected GET /api/auth/me">
+          Cek Profil (Protected)
+        </button>
+
+        <div id="nav-guest-actions" class="nav-actions">
+          <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+
+        <div id="nav-user-actions" class="nav-actions hidden">
+          <span class="user-pill">
+            <span id="nav-user-name">Pengguna</span>
+            <span id="nav-user-role" class="role-chip">user</span>
+          </span>
+          <button type="button" id="nav-logout-btn" class="btn btn-danger btn-sm">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div id="page-flash" class="alert" role="status" aria-live="polite"></div>
+
+      <section class="hero">
+        <div>
+          <span class="hero-badge">FlipPlay Digital Entertainment</span>
+          <h1>Jelajahi Katalog <span>Series &amp; Movie</span></h1>
+          <p>
+            Konten diambil langsung secara live dari REST API Laravel FlipPlay. Login sebagai
+            <code>user</code> untuk menyimpan koleksi watchlist, atau <code>creator</code> untuk mengelola konten di Creator Studio.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" id="refresh-catalog-btn" class="btn btn-secondary">Muat Ulang Katalog</button>
+          <a href="creator-studio.html" id="hero-studio-btn" class="btn btn-primary hidden">Buka Creator Studio</a>
+        </div>
+      </section>
+
+      <div id="protected-feedback" class="alert" role="status" aria-live="polite"></div>
+
+      <!-- Toolbar Pencarian & Filter -->
+      <section class="toolbar">
+        <form id="search-form" class="search-group">
+          <input
+            type="search"
+            id="search-input"
+            class="form-control"
+            placeholder="Cari judul series atau movie..."
+            aria-label="Cari media"
+          >
+          <button type="submit" class="btn btn-primary">Cari</button>
+        </form>
+
+        <div class="filter-pills" role="group" aria-label="Filter tipe media">
+          <button type="button" class="filter-pill active" data-type="">Semua</button>
+          <button type="button" class="filter-pill" data-type="series">Series</button>
+          <button type="button" class="filter-pill" data-type="movie">Movie</button>
+        </div>
+      </section>
+
+      <!-- Loading State & Error -->
+      <div id="catalog-status" class="status-bar" role="status" aria-live="polite"></div>
+
+      <!-- Grid Konten FlipPlay -->
+      <section id="media-grid" class="media-grid" aria-live="polite"></section>
+
+      <!-- Pagination -->
+      <nav id="pagination" class="pagination" aria-label="Navigasi halaman katalog"></nav>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      FlipPlay Frontend &mdash; Demo Modul 6 Pemrograman Web (Integrasi REST API Laravel &amp; JWT)
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
+
